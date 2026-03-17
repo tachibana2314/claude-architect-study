@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Architect - 学習ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F9F5EE;
+    --bg-warm: #F3EDE4;
+    --surface: #FFFFFF;
+    --surface-hover: #FAF7F2;
+    --border: #E5DDD0;
+    --border-light: #EDE7DB;
+    --text: #1A1612;
+    --text-secondary: #6B5D4F;
+    --text-muted: #9B8E7E;
+    --accent: #D97706;
+    --accent-light: #F59E0B;
+    --accent-bg: #FEF3C7;
+    --accent-border: #FDE68A;
+    --claude-orange: #DA7756;
+    --claude-warm: #C4642A;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
+    --green: #059669;
+    --green-bg: #ECFDF5;
+    --green-border: #A7F3D0;
+    --blue: #2563EB;
+    --blue-bg: #EFF6FF;
+    --blue-border: #BFDBFE;
+    --orange-bg: #FFF7ED;
+    --orange-border: #FED7AA;
+    --purple: #7C3AED;
+    --purple-bg: #F5F3FF;
+    --purple-border: #DDD6FE;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(180deg, #2D1F14 0%, #1A1612 100%);
+    color: #F9F5EE;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: var(--bg);
+    border-radius: 24px 24px 0 0;
+  }
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .header-logo svg {
+    width: 28px;
+    height: 28px;
+  }
+  .header-logo span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(249,245,238,0.6);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+    color: #F9F5EE;
+  }
+  .header p {
+    color: rgba(249,245,238,0.6);
+    font-size: 0.95rem;
+  }
+  .header .badge-row {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .header .badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: rgba(249,245,238,0.08);
+    border: 1px solid rgba(249,245,238,0.15);
+    border-radius: 99px;
+    font-size: 0.8rem;
+    color: rgba(249,245,238,0.7);
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-container {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 5px;
+    background: var(--border-light);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--claude-orange), var(--accent-light));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .progress-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 70px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== NAV ===== */
+  .nav {
+    display: flex;
+    gap: 0.4rem;
+    padding: 1rem 2rem;
+    overflow-x: auto;
+    background: var(--bg);
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .nav-btn {
+    padding: 0.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .nav-btn:hover {
+    border-color: var(--claude-orange);
+    color: var(--claude-warm);
+    background: var(--surface-hover);
+  }
+  .nav-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .nav-btn .weight {
+    display: inline-block;
+    font-size: 0.72rem;
+    opacity: 0.6;
+    margin-left: 0.2rem;
+  }
+
+  /* ===== MAIN ===== */
+  .main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0.5rem 1.5rem 4rem;
+  }
+
+  /* ===== DOMAIN SECTION ===== */
+  .domain-section { display: none; animation: fadeIn 0.25s ease; }
+  .domain-section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .domain-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .domain-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+  .domain-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  /* ===== TASK STATEMENT ===== */
+  .task {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+    transition: all 0.15s;
+    box-shadow: var(--shadow-sm);
+  }
+  .task:hover { box-shadow: var(--shadow); }
+  .task-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .task-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .task-num {
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .task-arrow {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+  }
+  .task.open .task-arrow { transform: rotate(180deg); }
+  .task-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .task.open .task-body { max-height: 8000px; }
+  .task-content { padding: 0 1.2rem 1.2rem; }
+
+  /* ===== CONTENT CARDS ===== */
+  .card {
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-sm);
+    margin: 0.8rem 0;
+    border: 1px solid;
+  }
+  .card h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .card h4 .icon { font-size: 1rem; }
+
+  .card.concept {
+    background: var(--blue-bg);
+    border-color: var(--blue-border);
+  }
+  .card.concept h4 { color: var(--blue); }
+
+  .card.anti-pattern {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+  .card.anti-pattern h4 { color: var(--red); }
+
+  .card.best-practice {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .card.best-practice h4 { color: var(--green); }
+
+  .card.exam-trap {
+    background: var(--orange-bg);
+    border-color: var(--orange-border);
+  }
+  .card.exam-trap h4 { color: var(--claude-warm); }
+
+  .card.info {
+    background: var(--purple-bg);
+    border-color: var(--purple-border);
+  }
+  .card.info h4 { color: var(--purple); }
+
+  /* ===== TYPOGRAPHY ===== */
+  ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+  li { margin-bottom: 0.3rem; font-size: 0.92rem; }
+  li::marker { color: var(--text-muted); }
+  p { margin: 0.4rem 0; font-size: 0.92rem; }
+  strong { color: var(--text); font-weight: 600; }
+
+  code {
+    background: var(--bg-warm);
+    padding: 0.12rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--claude-warm);
+    border: 1px solid var(--border-light);
+  }
+
+  pre {
+    background: #1A1612;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 0.8rem 0;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: #E8DFD3;
+    border: none;
+  }
+  .kw { color: #DA7756; }
+  .str { color: #7EC699; }
+  .cmt { color: #7A6E60; }
+  .fn { color: #E8B66D; }
+
+  /* ===== TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 0.55rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+  }
+  th {
+    background: var(--bg-warm);
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.82rem;
+  }
+  td { background: var(--surface); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ===== QUIZ ===== */
+  .quiz-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.3rem;
+    margin-bottom: 0.8rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .quiz-q p.q-text {
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+  }
+  .quiz-q label {
+    display: block;
+    padding: 0.55rem 0.9rem;
+    margin: 0.25rem 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .quiz-q label:hover { background: var(--bg-warm); border-color: var(--border); }
+  .quiz-q input[type="radio"] { display: none; }
+  .quiz-q input[type="radio"]:checked + label {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--claude-warm);
+    font-weight: 500;
+  }
+  .quiz-q .explanation {
+    display: none;
+    margin-top: 0.8rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .quiz-q .explanation.correct {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--text);
+  }
+  .quiz-q .explanation.wrong {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    color: var(--text);
+  }
+
+  .quiz-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.8rem;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.8rem;
+    transition: opacity 0.15s;
+    font-family: inherit;
+  }
+  .quiz-submit:hover { opacity: 0.85; }
+
+  .score-display {
+    display: none;
+    margin-top: 1.2rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .score-num {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--claude-warm);
+    letter-spacing: -0.02em;
+  }
+  .score-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+  }
+  .score-msg {
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  /* ===== CHECKLIST ===== */
+  .checklist-section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .checklist-section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+  }
+  .checklist li {
+    padding: 0.6rem 0.8rem;
+    padding-left: 2.2rem;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    transition: background 0.1s;
+  }
+  .checklist li:hover { background: var(--bg-warm); }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0.75rem;
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  .checklist li.checked::before {
+    background: var(--claude-orange);
+    border-color: var(--claude-orange);
+  }
+  .checklist li.checked::after {
+    content: '✓';
+    position: absolute;
+    left: 0.78rem;
+    top: 0.52rem;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .checklist li.checked {
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 2rem;
+  }
+  .footer a {
+    color: var(--claude-orange);
+    text-decoration: none;
+  }
+  .footer a:hover { text-decoration: underline; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header { padding: 2.5rem 1rem 2rem; }
+    .header h1 { font-size: 1.5rem; }
+    .main { padding: 0.5rem 1rem 3rem; }
+    .nav { padding: 0.5rem 1rem; gap: 0.3rem; }
+    .nav-btn { font-size: 0.75rem; padding: 0.4rem 0.7rem; }
+    .task-content { padding: 0 1rem 1rem; }
+    .card { padding: 0.8rem 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#DA7756" opacity="0.2"/>
+      <path d="M12 6c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2s2-.9 2-2V8c0-1.1-.9-2-2-2zm-4 3c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1zm8 0c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1z" fill="#DA7756"/>
+    </svg>
+    <span>Study Guide</span>
+  </div>
+  <h1>Claude Certified Architect</h1>
+  <p>Foundations 試験対策 完全ガイド</p>
+  <div class="badge-row">
+    <span class="badge">全5ドメイン</span>
+    <span class="badge">30 タスクステートメント</span>
+    <span class="badge">15問 模擬試験</span>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-container">
+  <span class="progress-label">学習進捗</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-text" id="progressText">0 / 16</div>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="domainNav">
+  <button class="nav-btn active" onclick="showDomain(0)">D1 エージェント <span class="weight">27%</span></button>
+  <button class="nav-btn" onclick="showDomain(1)">D2 ツール & MCP <span class="weight">18%</span></button>
+  <button class="nav-btn" onclick="showDomain(2)">D3 Claude Code <span class="weight">20%</span></button>
+  <button class="nav-btn" onclick="showDomain(3)">D4 プロンプト <span class="weight">20%</span></button>
+  <button class="nav-btn" onclick="showDomain(4)">D5 コンテキスト <span class="weight">15%</span></button>
+  <button class="nav-btn" onclick="showDomain(5)">模擬試験</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ============================================================ -->
+<!-- DOMAIN 1 -->
+<!-- ============================================================ -->
+<div class="domain-section active" id="domain0">
+  <div class="domain-header">
+    <h2 class="domain-title">Domain 1: エージェントアーキテクチャとオーケストレーション</h2>
+    <p class="domain-subtitle">配点 27% — 試験で最も重要なドメイン。決定論的ソリューションが確率論的なものより優先される。</p>
+  </div>
+
+  <!-- 1.1 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.1</span> エージェントループ</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> エージェントループのライフサイクル</h4>
+        <ul>
+          <li>Messages APIを通じてClaudeにリクエストを送信</li>
+          <li>レスポンスの <code>stop_reason</code> フィールドを検査</li>
+          <li><code>stop_reason == "tool_use"</code>：ツール実行 → 結果を会話履歴に追加 → 再送信</li>
+          <li><code>stop_reason == "end_turn"</code>：エージェント完了 → 最終レスポンスを提示</li>
+        </ul>
+      </div>
+
+      <pre><code><span class="kw">while</span> True:
+    response = client.messages.create(...)
+    <span class="kw">if</span> response.stop_reason == <span class="str">"end_turn"</span>:
+        <span class="kw">break</span>  <span class="cmt"># エージェント完了</span>
+    <span class="kw">elif</span> response.stop_reason == <span class="str">"tool_use"</span>:
+        tool_results = <span class="fn">execute_tools</span>(response)
+        messages.append(response)
+        messages.append(tool_results)
+        <span class="cmt"># ループ継続 → 再送信</span></code></pre>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> アンチパターン 1: 自然言語による終了判定</h4>
+        <p>「完了しました」等の自然言語チェックで終了判定。自然言語は曖昧で信頼できない。<code>stop_reason</code> が正解。</p>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> アンチパターン 2: 任意のイテレーション上限</h4>
+        <p>「10ループで停止」を主要な停止メカニズムにする。有用な作業の途中切断か、不要なイテレーションの原因になる。</p>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> アンチパターン 3: テキストコンテンツでの完了判定</h4>
+        <p><code>response.content[0].type == "text"</code> で完了判定。モデルは <code>tool_use</code> とテキストを同時に返すことがある。</p>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 試験ポイント</h4>
+        <p>エージェントが途中終了する → <code>content[0].type == "text"</code> で判定しているのが原因。<strong>修正：<code>stop_reason</code> のみを使用。</strong></p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> モデル駆動 vs プリセット</h4>
+        <p><strong>モデル駆動</strong>：Claudeがコンテキストに基づきツールを選択。柔軟性が高く試験推奨。<br>
+        <strong>プログラム的強制</strong>：金融・セキュリティ等の重要ロジックにはフック/ゲートで強制（1.4参照）。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.2</span> マルチエージェントオーケストレーション</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> ハブ＆スポークアーキテクチャ</h4>
+        <ul>
+          <li><strong>コーディネーター</strong>が中心。<strong>サブエージェント</strong>が専門タスク担当のスポーク</li>
+          <li>すべての通信はコーディネーター経由。サブエージェント同士は直接通信しない</li>
+          <li>責務：タスク分解、サブエージェント選択、コンテキスト受け渡し、結果集約、エラー処理</li>
+        </ul>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> 最重要：分離原則（最頻出の誤解）</h4>
+        <ul>
+          <li>サブエージェントはコーディネーターの会話履歴を<strong>自動継承しない</strong></li>
+          <li>サブエージェント間で<strong>メモリ共有しない</strong></li>
+          <li>必要な情報は<strong>プロンプトに明示的に含める</strong></li>
+        </ul>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 狭いタスク分解の失敗</h4>
+        <p>「AIのクリエイティブ産業への影響」→ ビジュアルアートのみに分解 → 音楽・執筆・映画を見落とす。<strong>根本原因はコーディネーターの分解。</strong>試験は障害を起源まで遡ることを求める。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.3</span> サブエージェント呼び出しとコンテキスト受け渡し</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> Taskツール</h4>
+        <ul>
+          <li>コーディネーターからサブエージェントを生成するメカニズム</li>
+          <li><code>allowedTools</code> に <strong>"Task"</strong> が必須（ないと生成不可）</li>
+          <li>各サブエージェントは <code>AgentDefinition</code>（説明、システムプロンプト、ツール制限）を持つ</li>
+        </ul>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> コンテキスト受け渡しのベストプラクティス</h4>
+        <ul>
+          <li>先行エージェントの完全な調査結果をプロンプトに直接含める</li>
+          <li><strong>構造化データ形式</strong>でコンテンツとメタデータ（URL、ドキュメント名、ページ番号）を分離</li>
+          <li>手順書ではなく<strong>研究目標と品質基準</strong>を指定</li>
+        </ul>
+      </div>
+
+      <div class="card info">
+        <h4><span class="icon">◇</span> 並列生成 & fork_session</h4>
+        <p><strong>並列生成：</strong>1回のレスポンスで複数Taskツールコールを発行 → 大幅に高速。<br>
+        <strong>fork_session：</strong>共有ベースラインから独立ブランチを作成。異なるアプローチの比較に使用。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- 1.4 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.4</span> ワークフロー強制とハンドオフ</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 強制のスペクトル</h4>
+        <table>
+          <tr><th>手法</th><th>信頼性</th><th>適用場面</th></tr>
+          <tr><td>プロンプトベース</td><td>ほぼ機能するが失敗率≠0</td><td>低リスク（書式、スタイル）</td></tr>
+          <tr><td><strong>プログラム的強制</strong></td><td>100%機能</td><td>金融・セキュリティ・コンプライアンス</td></tr>
+        </table>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 試験の判定ルール（暗記）</h4>
+        <p>金銭的・セキュリティ的・コンプライアンス的な結果 → <strong>プログラム的強制</strong>。試験はプロンプトベースの選択肢を高リスクシナリオで出す。<strong>拒否すること。</strong></p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 構造化ハンドオフ</h4>
+        <p>エスカレーション時に含める：顧客ID、会話要約、根本原因分析、返金額、推奨アクション。人間のエージェントは会話全文を<strong>見れない</strong> → サマリーは<strong>自己完結</strong>させる。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- 1.5 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.5</span> Agent SDKフック</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> PostToolUseフック</h4>
+        <p>ツール実行<strong>後</strong>、モデル処理<strong>前</strong>にインターセプト。異種データ形式の正規化（UnixタイムスタンプをISO 8601に等）。</p>
+      </div>
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> ツールコールインターセプトフック</h4>
+        <p>ツール実行<strong>前</strong>にインターセプト。$500超の返金ブロック、コンプライアンスルール強制等。</p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 判定フレームワーク</h4>
+        <p><strong>フック</strong> = 決定論的保証（100%守るルール）。<strong>プロンプト</strong> = 確率論的ガイダンス（好み・ソフトルール）。<br>1回の失敗で金銭的/法的リスク → <strong>フック一択</strong>。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- 1.6 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.6</span> タスク分解戦略</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 2つのパターン</h4>
+        <table>
+          <tr><th>パターン</th><th>最適な用途</th><th>利点</th><th>制限</th></tr>
+          <tr><td><strong>固定順次パイプライン</strong></td><td>コードレビュー、ドキュメント処理</td><td>一貫性・信頼性</td><td>予期しない発見に非対応</td></tr>
+          <tr><td><strong>動的適応型分解</strong></td><td>オープンエンドの調査</td><td>問題に適応</td><td>予測しにくい</td></tr>
+        </table>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> 注意力希薄化問題</h4>
+        <p>1パスで多数ファイルを処理 → 深さが不均一に。<strong>修正：</strong>ファイルごとのローカル分析 + 別途クロスファイル統合パス。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <!-- 1.7 -->
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">1.7</span> セッション状態と再開</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> セッション管理オプション</h4>
+        <table>
+          <tr><th>方法</th><th>使用場面</th></tr>
+          <tr><td><code>--resume</code></td><td>コンテキスト有効、ファイル変更少</td></tr>
+          <tr><td><code>fork_session</code></td><td>共有ポイントから異なるアプローチを探索</td></tr>
+          <tr><td>サマリー注入で新規開始</td><td>ツール結果が古い、ファイル変更あり、コンテキスト劣化</td></tr>
+        </table>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 古いコンテキスト問題</h4>
+        <p>コード修正後のresume → 古いツール結果で矛盾するアドバイス。<strong>サマリー注入での新規開始が最も信頼性が高い。</strong></p>
+      </div>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DOMAIN 2 -->
+<!-- ============================================================ -->
+<div class="domain-section" id="domain1">
+  <div class="domain-header">
+    <h2 class="domain-title">Domain 2: ツール設計とMCP統合</h2>
+    <p class="domain-subtitle">配点 18% — ツール記述が曖昧だと全てが崩れる。低労力・高レバレッジの修正が優先。</p>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">2.1</span> ツールインターフェース設計</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> ツール記述 = ツール選択の主要メカニズム</h4>
+        <p>含めるべき情報：目的、期待する入力、処理できるクエリ例、エッジケース、類似ツールとの境界。</p>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> ミスルーティング問題</h4>
+        <p><code>get_customer</code>と<code>lookup_order</code>が両方「情報を取得」→ 常に誤ルーティング。<strong>修正：記述を拡充。</strong>Few-shot例（間違った根本原因）でもルーティング分類器（過剰設計）でもツール統合（過大労力）でもない。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">2.2</span> 構造化エラーレスポンス</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 4つのエラーカテゴリ</h4>
+        <table>
+          <tr><th>カテゴリ</th><th>例</th><th>リトライ</th></tr>
+          <tr><td>Transient</td><td>タイムアウト、サービス不可</td><td>可</td></tr>
+          <tr><td>Validation</td><td>無効フォーマット</td><td>入力修正後に可</td></tr>
+          <tr><td>Business</td><td>ポリシー違反</td><td><strong>不可</strong></td></tr>
+          <tr><td>Permission</td><td>アクセス拒否</td><td>エスカレーション要</td></tr>
+        </table>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> アクセス失敗 vs 有効な空結果</h4>
+        <p><strong>アクセス失敗</strong>（ソースに到達不可）→ リトライ検討。<strong>有効な空結果</strong>（正常クエリ、一致なし）→ リトライ不要、これが回答。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">2.3</span> ツール配分と tool_choice</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> tool_choice 設定</h4>
+        <table>
+          <tr><th>値</th><th>動作</th><th>用途</th></tr>
+          <tr><td><code>"auto"</code></td><td>テキストかツール（デフォルト）</td><td>一般的な操作</td></tr>
+          <tr><td><code>"any"</code></td><td>必ずツール、選択はモデル</td><td>保証された構造化出力</td></tr>
+          <tr><td><code>{"type":"tool","name":"..."}</code></td><td>特定ツール強制</td><td>必須の最初ステップ</td></tr>
+        </table>
+        <p style="margin-top:0.5rem">エージェントあたり<strong>4〜5ツール</strong>が最適。18ツールは選択精度低下。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">2.4</span> MCPサーバー統合</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> スコーピング階層</h4>
+        <table>
+          <tr><th>レベル</th><th>ファイル</th><th>バージョン管理</th></tr>
+          <tr><td>プロジェクト</td><td><code>.mcp.json</code></td><td>あり（チーム共有）</td></tr>
+          <tr><td>ユーザー</td><td><code>~/.claude.json</code></td><td>なし（個人）</td></tr>
+        </table>
+        <p style="margin-top:0.5rem"><code>${GITHUB_TOKEN}</code> 構文で環境変数展開。標準統合は<strong>コミュニティMCPサーバー</strong>を先に評価。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">2.5</span> 組み込みツール</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> Grep vs Glob / Read・Write・Edit</h4>
+        <table>
+          <tr><th>ツール</th><th>検索対象</th><th>用途</th></tr>
+          <tr><td><code>Grep</code></td><td>ファイル内容</td><td>関数呼び出し元、エラーメッセージ</td></tr>
+          <tr><td><code>Glob</code></td><td>ファイルパス</td><td>拡張子検索、設定ファイル</td></tr>
+          <tr><td><code>Edit</code></td><td>—</td><td>的確な修正（一意テキスト）</td></tr>
+          <tr><td><code>Read+Write</code></td><td>—</td><td>Editの一意マッチ失敗時のフォールバック</td></tr>
+        </table>
+        <p style="margin-top:0.5rem">Grepでエントリポイント → Readでフロー追跡。<strong>全ファイル読み込みはコンテキスト予算キラー。</strong></p>
+      </div>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DOMAIN 3 -->
+<!-- ============================================================ -->
+<div class="domain-section" id="domain2">
+  <div class="domain-header">
+    <h2 class="domain-title">Domain 3: Claude Code設定とワークフロー</h2>
+    <p class="domain-subtitle">配点 20% — 設定ファイルの場所とオプションの知識が全て。推論だけでは不十分。</p>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">3.1</span> CLAUDE.md 階層</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 3つのレベル</h4>
+        <table>
+          <tr><th>レベル</th><th>場所</th><th>VCS</th><th>範囲</th></tr>
+          <tr><td>ユーザー</td><td><code>~/.claude/CLAUDE.md</code></td><td>✕</td><td>自分だけ</td></tr>
+          <tr><td>プロジェクト</td><td><code>.claude/CLAUDE.md</code></td><td>✓</td><td>チーム全体</td></tr>
+          <tr><td>ディレクトリ</td><td>サブディレクトリ CLAUDE.md</td><td>✓</td><td>そのディレクトリ</td></tr>
+        </table>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 定番トラップ</h4>
+        <p>新メンバーが指示を受け取れない → <strong>指示がユーザーレベルにある。</strong>バージョン管理されず clone で共有されない。プロジェクトレベルへ移動が正解。</p>
+      </div>
+
+      <div class="card info">
+        <h4><span class="icon">◇</span> モジュール構成</h4>
+        <p><code>@import</code> で外部ファイル参照。<code>.claude/rules/</code> でトピック別ルール。<code>/memory</code> でロード確認。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">3.2</span> カスタムコマンドとスキル</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> ディレクトリ構造</h4>
+        <table>
+          <tr><th>場所</th><th>スコープ</th><th>共有</th></tr>
+          <tr><td><code>.claude/commands/</code></td><td>プロジェクト</td><td>VCS共有</td></tr>
+          <tr><td><code>~/.claude/commands/</code></td><td>個人</td><td>非共有</td></tr>
+          <tr><td><code>.claude/skills/</code></td><td>オンデマンド</td><td>設定次第</td></tr>
+        </table>
+        <p style="margin-top:0.5rem"><strong>context: fork</strong>（分離実行）、<strong>allowed-tools</strong>（ツール制限）、<strong>argument-hint</strong>（引数要求）</p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 重要な区別</h4>
+        <p><strong>スキル</strong> = オンデマンド、タスク固有。<strong>CLAUDE.md</strong> = 常にロード、普遍的標準。混ぜない。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">3.3</span> パス固有ルール</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> .claude/rules/ + globパターン</h4>
+        <pre><code><span class="cmt">---</span>
+<span class="kw">paths</span>: [<span class="str">"**/*.test.tsx"</span>]
+<span class="cmt">---</span>
+テスト規約がここに入る</code></pre>
+        <p>マッチするファイル編集時<strong>のみ</strong>ロード。コードベース<strong>全体</strong>にマッチ。ディレクトリCLAUDE.mdは1ディレクトリのみ。<br>50+ディレクトリに分散したテスト規約 → <strong>パス固有ルールが正解。</strong></p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">3.4</span> プランモード vs 直接実行</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 判断フレームワーク</h4>
+        <table>
+          <tr><th>プランモード</th><th>直接実行</th></tr>
+          <tr><td>大規模変更、複数アプローチ</td><td>明確なスコープの既知の変更</td></tr>
+          <tr><td>アーキテクチャ決定</td><td>単一ファイルのバグ修正</td></tr>
+          <tr><td>45+ファイルの移行</td><td>日付バリデーション追加</td></tr>
+        </table>
+        <p style="margin-top:0.5rem"><strong>Exploreサブエージェント</strong>で冗長な出力を分離。<strong>組み合わせ</strong>：プランで設計→直接実行で実装。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">3.5</span> 反復的改善</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> テクニック優先順位</h4>
+        <ul>
+          <li><strong>1. 具体的な入出力例（2〜3例）</strong> — 散文の説明に常に勝る</li>
+          <li><strong>2. テスト駆動反復</strong> — テストを先に書き、失敗を共有</li>
+          <li><strong>3. インタビューパターン</strong> — Claudeに質問させてから実装</li>
+        </ul>
+        <p style="margin-top:0.5rem">修正が相互影響 → 単一メッセージ。独立 → 順次反復。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">3.6</span> CI/CD統合</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> -p フラグ（暗記必須）</h4>
+        <p>非インタラクティブモード。ないとCIがハングする。<code>--output-format json</code> + <code>--json-schema</code> で構造化出力。</p>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> セルフレビューの限界</h4>
+        <p>コード生成した同セッションでのレビューは効果が低い（推論コンテキスト保持）。<strong>独立レビューインスタンス</strong>を使用。インクリメンタルレビューでは前回結果を含め、<strong>新規/未対処のみ報告</strong>。</p>
+      </div>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DOMAIN 4 -->
+<!-- ============================================================ -->
+<div class="domain-section" id="domain3">
+  <div class="domain-header">
+    <h2 class="domain-title">Domain 4: プロンプトエンジニアリングと構造化出力</h2>
+    <p class="domain-subtitle">配点 20% — 間違った選択肢が良いエンジニアリングに見える。テクニックと問題の対応関係が問われる。</p>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">4.1</span> 明示的基準</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> 曖昧な指示は機能しない</h4>
+        <p><strong>NG：</strong>「控えめに」「高信頼度のみ報告」<br>
+        <strong>OK：</strong>「主張とコードの動作が矛盾する場合のみフラグ。バグとセキュリティ脆弱性を報告。軽微なスタイルはスキップ。」</p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 偽陽性問題 & 重大度較正</h4>
+        <p>1カテゴリの高偽陽性率が<strong>全カテゴリ</strong>の信頼を破壊。一時無効化で信頼回復。重大度は散文ではなく<strong>具体的コード例</strong>で定義。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">4.2</span> Few-shotプロンプティング</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 一貫性の最強テクニック</h4>
+        <p>指示追加でもなく信頼度しきい値でもなく<strong>Few-shot例が最強</strong>。</p>
+        <ul>
+          <li>詳細指示で書式不一致 / 曖昧ケースで判断不一致 / 抽出で存在情報にnull → Few-shot投入</li>
+          <li><strong>2〜4例</strong>、各例に代替案との<strong>推論</strong>を含める</li>
+          <li>パターンマッチではなく<strong>汎化</strong>を教える</li>
+        </ul>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">4.3</span> tool_useによる構造化出力</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 信頼性階層</h4>
+        <p><code>tool_use</code> + JSONスキーマ = 構文エラーを<strong>完全排除</strong>。プロンプトベースJSON = 不正JSON生成の可能性あり。</p>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> tool_useが防げないもの</h4>
+        <p>セマンティックエラー（合計不一致）、フィールド配置エラー、<strong>捏造</strong>（ソースにない情報の必須フィールドへの値生成）。</p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> スキーマ設計</h4>
+        <p><strong>nullable</strong>フィールド（情報不在時の捏造防止）、<code>"unclear"</code> enum値、<code>"other"</code> + 詳細文字列。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">4.4</span> バリデーション-リトライループ</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> エラーフィードバック付きリトライ</h4>
+        <p>元ドキュメント + 失敗した抽出 + <strong>具体的バリデーションエラー</strong>を送り返し、モデルが自己修正。</p>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 有効性の境界</h4>
+        <table>
+          <tr><th>有効</th><th>無効</th></tr>
+          <tr><td>フォーマット不一致、構造エラー、値配置ミス</td><td>ソースに情報が存在しない場合</td></tr>
+        </table>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">4.5</span> バッチ処理</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> Message Batches API</h4>
+        <p>50%コスト削減 / 最大24時間 / レイテンシSLA保証なし / マルチターンツール非対応 / <code>custom_id</code>で相関</p>
+      </div>
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 判断ルール（暗記）</h4>
+        <p><strong>同期API</strong>：プリマージチェック等のブロッキングワークフロー。<strong>バッチ</strong>：夜間レポート等のレイテンシ許容ワークフロー。全てバッチにするのは<strong>間違い</strong>。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">4.6</span> マルチインスタンスレビュー</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 独立インスタンス + マルチパス + 信頼度ルーティング</h4>
+        <p>同セッションのセルフレビューは自分の判断を疑いにくい → <strong>独立インスタンス</strong>が正解。ファイルごとのローカル分析 + クロスファイル統合。低信頼度をヒューマンレビューへルーティング。</p>
+      </div>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DOMAIN 5 -->
+<!-- ============================================================ -->
+<div class="domain-section" id="domain4">
+  <div class="domain-header">
+    <h2 class="domain-title">Domain 5: コンテキスト管理と信頼性</h2>
+    <p class="domain-subtitle">配点 15% — 最小配点だが、ここの間違いがD1, D2, D4すべてに波及する。</p>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">5.1</span> コンテキスト保持</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> 進行的要約の罠</h4>
+        <p>「$247.83の返金、注文#8891、3月3日」→「最近の注文の返金を希望」に劣化。<strong>修正：</strong>永続的「ケースファクト」ブロックに抽出。絶対に要約しない。</p>
+      </div>
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 「中間で失われる」効果</h4>
+        <p>長い入力の冒頭・末尾は確実に処理、中間は見逃しリスク。<strong>重要な要約を冒頭に配置。</strong></p>
+      </div>
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> ツール結果トリミング</h4>
+        <p>40+フィールド返却 → 必要な5フィールドのみにトリミングしてからコンテキストに追加。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">5.2</span> エスカレーションと曖昧性解決</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> 3つの有効なトリガー</h4>
+        <ul>
+          <li><strong>顧客が明示的に人間を要求</strong> → 即座にエスカレーション</li>
+          <li><strong>ポリシーの例外/ギャップ</strong></li>
+          <li><strong>有意義な進展が不可能</strong></li>
+        </ul>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> 2つの信頼できないトリガー</h4>
+        <p><strong>感情分析</strong>（フラストレーション≠複雑さ）、<strong>自己報告信頼度</strong>（難しいケースで過信、簡単で不確実）。曖昧な顧客マッチ → <strong>追加識別子を尋ねる</strong>（ヒューリスティック選択しない）。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">5.3</span> エラー伝播</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> 構造化エラーコンテキスト</h4>
+        <p>失敗タイプ + 試みた内容 + 部分的結果 + 代替アプローチ。</p>
+      </div>
+
+      <div class="card anti-pattern">
+        <h4><span class="icon">✕</span> 2つのアンチパターン</h4>
+        <p><strong>サイレント抑制</strong>（空結果を成功マーク→リカバリ不可）、<strong>ワークフロー終了</strong>（単一障害で全停止→部分結果廃棄）。合成出力には<strong>カバレッジ注釈</strong>を付ける。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">5.4</span> コードベース探索</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card best-practice">
+        <h4><span class="icon">✓</span> コンテキスト劣化への対策</h4>
+        <ul>
+          <li><strong>スクラッチパッドファイル</strong>に主要発見を書き出し</li>
+          <li><strong>サブエージェント委任</strong>で具体的調査を分離</li>
+          <li><strong>サマリー注入</strong>で前フェーズの発見を要約</li>
+          <li><strong>/compact</strong> でコンテキスト使用量を削減</li>
+          <li><strong>クラッシュリカバリ</strong>：構造化状態をマニフェストファイルにエクスポート</li>
+        </ul>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">5.5</span> ヒューマンレビューと信頼度較正</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card exam-trap">
+        <h4><span class="icon">⚠</span> 集約メトリクスの罠</h4>
+        <p>全体97%精度でも特定タイプで40%エラーが隠れる。<strong>ドキュメントタイプ別・フィールド別</strong>で検証。フィールドレベル信頼度較正 → 低信頼度をヒューマンレビューへ。</p>
+      </div>
+
+    </div></div>
+  </div>
+
+  <div class="task" onclick="toggleTask(this)">
+    <div class="task-header">
+      <h3><span class="task-num">5.6</span> 情報の出所</h3>
+      <span class="task-arrow">▼</span>
+    </div>
+    <div class="task-body"><div class="task-content">
+
+      <div class="card concept">
+        <h4><span class="icon">◆</span> claim-sourceマッピング & 競合処理</h4>
+        <p>各調査結果：主張 + URL + ドキュメント名 + 抜粋 + 出版日。下流エージェントが合成中にマッピングを保持。</p>
+        <p>2つのソースが異なる統計 → <strong>恣意的に1つを選ばない。</strong>両値とソース帰属で注釈。出版日の違いが数値の違いを説明する場合あり。</p>
+      </div>
+
+    </div></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- QUIZ -->
+<!-- ============================================================ -->
+<div class="domain-section" id="domain5">
+  <div class="domain-header">
+    <h2 class="domain-title">模擬試験</h2>
+    <p class="domain-subtitle">全5ドメインから15問出題。合格ライン：720/1000。解説付き。</p>
+  </div>
+
+  <div id="quizContainer">
+
+    <div class="quiz-q" data-correct="a">
+      <p class="q-text">Q1. カスタマーサポートエージェントが8%のケースでアカウント所有権を確認せずに返金を処理。最も適切な修正は？</p>
+      <input type="radio" name="q1" id="q1a" value="a"><label for="q1a">A) 返金ツール実行前にアカウント確認を要求するプログラム的前提条件ゲート</label>
+      <input type="radio" name="q1" id="q1b" value="b"><label for="q1b">B) 「必ずアカウントを確認」というシステムプロンプトの強化</label>
+      <input type="radio" name="q1" id="q1c" value="c"><label for="q1c">C) 正しい手順を示すFew-shot例の追加</label>
+      <input type="radio" name="q1" id="q1d" value="d"><label for="q1d">D) 返金リクエストを専門エージェントにルーティングする分類器</label>
+      <div class="explanation correct"><strong>正解：A</strong> — 金銭的リスク → プログラム的強制が必須。B,Cは確率論的で失敗率≠0。Dは根本原因に対処していない。（D1 1.4）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="c">
+      <p class="q-text">Q2. エージェントが途中終了する。コードは <code>if response.content[0].type == "text": break</code> で判定。問題は？</p>
+      <input type="radio" name="q2" id="q2a" value="a"><label for="q2a">A) イテレーション上限を追加すべき</label>
+      <input type="radio" name="q2" id="q2b" value="b"><label for="q2b">B) 「完了」テキストをチェックすべき</label>
+      <input type="radio" name="q2" id="q2c" value="c"><label for="q2c">C) stop_reason フィールドで終了を判定すべき</label>
+      <input type="radio" name="q2" id="q2d" value="d"><label for="q2d">D) テキストとtool_useは同時に返されないのでバグは別にある</label>
+      <div class="explanation correct"><strong>正解：C</strong> — テキストとtool_useは同時に返される。content[0]がテキストでもtool_useが残っている可能性。stop_reasonが唯一の判定手段。（D1 1.1）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="b">
+      <p class="q-text">Q3. 「再生可能エネルギー」レポートが太陽光と風力のみ。地熱・潮力・バイオマスを見落とし。根本原因は？</p>
+      <input type="radio" name="q3" id="q3a" value="a"><label for="q3a">A) Web検索サブエージェントの検索クエリ不十分</label>
+      <input type="radio" name="q3" id="q3b" value="b"><label for="q3b">B) コーディネーターのタスク分解が狭すぎた</label>
+      <input type="radio" name="q3" id="q3c" value="c"><label for="q3c">C) 合成サブエージェントがセクションを省略</label>
+      <input type="radio" name="q3" id="q3d" value="d"><label for="q3d">D) サブエージェント間のメモリ共有の失敗</label>
+      <div class="explanation correct"><strong>正解：B</strong> — 障害を起源まで遡る。分解が狭ければ下流がどれだけ優秀でも他トピックは出ない。Dはそもそもメモリ共有しない。（D1 1.2）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="d">
+      <p class="q-text">Q4. get_customerとlookup_orderが「情報を取得する」という記述で頻繁にミスルーティング。最初の修正は？</p>
+      <input type="radio" name="q4" id="q4a" value="a"><label for="q4a">A) 2ツールを1つに統合</label>
+      <input type="radio" name="q4" id="q4b" value="b"><label for="q4b">B) ルーティング分類器を追加</label>
+      <input type="radio" name="q4" id="q4c" value="c"><label for="q4c">C) Few-shot例で正しい選択を示す</label>
+      <input type="radio" name="q4" id="q4d" value="d"><label for="q4d">D) ツール記述を拡充し用途と境界を明確化</label>
+      <div class="explanation correct"><strong>正解：D</strong> — ツール記述がLLMのツール選択メカニズム。低労力・高レバレッジの修正が優先。（D2 2.1）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="a">
+      <p class="q-text">Q5. 新メンバーのClaude CodeがAPI命名規約に従わない。既存メンバーは問題なし。同じリポジトリ。原因は？</p>
+      <input type="radio" name="q5" id="q5a" value="a"><label for="q5a">A) 指示がユーザーレベル（~/.claude/CLAUDE.md）に格納</label>
+      <input type="radio" name="q5" id="q5b" value="b"><label for="q5b">B) Claude Codeのバージョン違い</label>
+      <input type="radio" name="q5" id="q5c" value="c"><label for="q5c">C) .claude/rules/のglobパターン不正</label>
+      <input type="radio" name="q5" id="q5d" value="d"><label for="q5d">D) プロジェクトCLAUDE.mdの破損</label>
+      <div class="explanation correct"><strong>正解：A</strong> — ユーザーレベルはVCS管理外、clone非共有。プロジェクトレベルへ移動が正解。（D3 3.1）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="c">
+      <p class="q-text">Q6. 50+ディレクトリに分散したテストファイルに統一規約を適用する最効率の方法は？</p>
+      <input type="radio" name="q6" id="q6a" value="a"><label for="q6a">A) 各ディレクトリにCLAUDE.md配置</label>
+      <input type="radio" name="q6" id="q6b" value="b"><label for="q6b">B) ルートCLAUDE.mdに全規約記載</label>
+      <input type="radio" name="q6" id="q6c" value="c"><label for="q6c">C) .claude/rules/にpaths: ["**/*.test.tsx"]で規約ファイル作成</label>
+      <input type="radio" name="q6" id="q6d" value="d"><label for="q6d">D) テスト規約用カスタムスキル作成</label>
+      <div class="explanation correct"><strong>正解：C</strong> — パス固有ルールはコードベース全体にマッチ、該当ファイル編集時のみロード。Aは非現実的、Bは常時ロードで非効率、Dはオンデマンドで自動適用外。（D3 3.3）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="b">
+      <p class="q-text">Q7. CIで <code>claude "Analyze this PR"</code> が無期限ハング。修正は？</p>
+      <input type="radio" name="q7" id="q7a" value="a"><label for="q7a">A) --output-format json追加</label>
+      <input type="radio" name="q7" id="q7b" value="b"><label for="q7b">B) -pフラグで非インタラクティブモード</label>
+      <input type="radio" name="q7" id="q7c" value="c"><label for="q7c">C) タイムアウト設定</label>
+      <input type="radio" name="q7" id="q7d" value="d"><label for="q7d">D) CLAUDE.mdにCI用指示追加</label>
+      <div class="explanation correct"><strong>正解：B</strong> — -p（print）フラグが非インタラクティブモードを有効化。（D3 3.6）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="d">
+      <p class="q-text">Q8. ソースに日付情報がないのに日付フィールドにもっともらしい値が入る。スキーマの修正は？</p>
+      <input type="radio" name="q8" id="q8a" value="a"><label for="q8a">A) バリデーション-リトライループ追加</label>
+      <input type="radio" name="q8" id="q8b" value="b"><label for="q8b">B) Few-shot例で空の日付処理を示す</label>
+      <input type="radio" name="q8" id="q8c" value="c"><label for="q8c">C) tool_choiceを"any"に設定</label>
+      <input type="radio" name="q8" id="q8d" value="d"><label for="q8d">D) 日付フィールドをnullableにする</label>
+      <div class="explanation correct"><strong>正解：D</strong> — 必須フィールドは情報不在時に捏造を誘発。nullableで防止。Aはソース不在情報には無効。（D4 4.3）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="a">
+      <p class="q-text">Q9. コスト削減で全ワークフローをBatch API移行提案。プリマージチェック含む。正しい対応は？</p>
+      <input type="radio" name="q9" id="q9a" value="a"><label for="q9a">A) ブロッキングワークフローは同期API維持、夜間レポートのみバッチ</label>
+      <input type="radio" name="q9" id="q9b" value="b"><label for="q9b">B) 全てバッチ、優先度キュー実装</label>
+      <input type="radio" name="q9" id="q9c" value="c"><label for="q9c">C) バッチにタイムアウト設定でレイテンシ管理</label>
+      <input type="radio" name="q9" id="q9d" value="d"><label for="q9d">D) コスト削減効果なしなので全て同期維持</label>
+      <div class="explanation correct"><strong>正解：A</strong> — Batch APIは最大24時間、SLA保証なし。ブロッキングワークフローには不適切。（D4 4.5）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="c">
+      <p class="q-text">Q10. 顧客「人間と話したい」。エージェントの正しい対応は？</p>
+      <input type="radio" name="q10" id="q10a" value="a"><label for="q10a">A) まず解決を試み、不可能ならエスカレーション</label>
+      <input type="radio" name="q10" id="q10b" value="b"><label for="q10b">B) 感情分析でフラストレーション確認後に判定</label>
+      <input type="radio" name="q10" id="q10c" value="c"><label for="q10c">C) 即座にエスカレーション。調査なし。</label>
+      <input type="radio" name="q10" id="q10d" value="d"><label for="q10d">D) 信頼度スコアに基づき判定</label>
+      <div class="explanation correct"><strong>正解：C</strong> — 明示的な人間要求 → 即座にエスカレーション。B,Dは信頼できないトリガー。（D5 5.2）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="b">
+      <p class="q-text">Q11. ツールが顧客検索で空配列を返す。3回リトライ後にエスカレーション。実際は顧客が存在しない。問題は？</p>
+      <input type="radio" name="q11" id="q11a" value="a"><label for="q11a">A) リトライ回数を増やす</label>
+      <input type="radio" name="q11" id="q11b" value="b"><label for="q11b">B) 有効な空結果をアクセス失敗と混同</label>
+      <input type="radio" name="q11" id="q11c" value="c"><label for="q11c">C) エラーハンドリング不足</label>
+      <input type="radio" name="q11" id="q11d" value="d"><label for="q11d">D) ツール記述改善が必要</label>
+      <div class="explanation correct"><strong>正解：B</strong> — 正常クエリで一致なし = 有効な空結果。リトライ不要。「結果なし」が回答。（D2 2.2 / D5 5.3）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="d">
+      <p class="q-text">Q12. 散文の変換ルールをClaude Codeが毎回異なる解釈。最初に試すテクニックは？</p>
+      <input type="radio" name="q12" id="q12a" value="a"><label for="q12a">A) より詳細な散文説明を追加</label>
+      <input type="radio" name="q12" id="q12b" value="b"><label for="q12b">B) 信頼度しきい値を設定</label>
+      <input type="radio" name="q12" id="q12c" value="c"><label for="q12c">C) インタビューパターンで質問させる</label>
+      <input type="radio" name="q12" id="q12d" value="d"><label for="q12d">D) 2〜3個の具体的な入出力例（before/after）を提供</label>
+      <div class="explanation correct"><strong>正解：D</strong> — 散文不一致 → 具体例が最効果。例からの汎化が散文解釈より信頼性高い。（D3 3.5 / D4 4.2）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="a">
+      <p class="q-text">Q13. 国際送金エージェントが時々コンプライアンスチェックなしで処理。対処法は？</p>
+      <input type="radio" name="q13" id="q13a" value="a"><label for="q13a">A) 送金前にコンプライアンスチェックを強制するツールコールインターセプトフック</label>
+      <input type="radio" name="q13" id="q13b" value="b"><label for="q13b">B) コンプライアンス手順のシステムプロンプト強化</label>
+      <input type="radio" name="q13" id="q13c" value="c"><label for="q13c">C) コンプライアンス付きFew-shot例追加</label>
+      <input type="radio" name="q13" id="q13d" value="d"><label for="q13d">D) PostToolUseフックでステータス検証</label>
+      <div class="explanation correct"><strong>正解：A</strong> — コンプライアンス違反 = 法的リスク → フック。実行前にブロック。B,Cは確率論的。Dは実行後で手遅れ。（D1 1.5）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="c">
+      <p class="q-text">Q14. 14ファイルレビューで一部は詳細だが他のバグ見逃し、同パターンに矛盾した判断。原因と解決策は？</p>
+      <input type="radio" name="q14" id="q14a" value="a"><label for="q14a">A) コンテキストウィンドウが小さい。大きなモデル使用</label>
+      <input type="radio" name="q14" id="q14b" value="b"><label for="q14b">B) レビュー基準の散文説明不十分</label>
+      <input type="radio" name="q14" id="q14c" value="c"><label for="q14c">C) 注意力希薄化。ファイルごとのローカル分析 + クロスファイル統合のマルチパス</label>
+      <input type="radio" name="q14" id="q14d" value="d"><label for="q14d">D) ファイル処理順序のランダム化</label>
+      <div class="explanation correct"><strong>正解：C</strong> — 多ファイル1パス → 注意力希薄化で深さ不均一。マルチパスが解決策。（D1 1.6）</div>
+    </div>
+
+    <div class="quiz-q" data-correct="b">
+      <p class="q-text">Q15. 3ファイル変更後に--resumeで再開。矛盾するアドバイス。最も信頼性の高い対処は？</p>
+      <input type="radio" name="q15" id="q15a" value="a"><label for="q15a">A) コードベース全体を再探索</label>
+      <input type="radio" name="q15" id="q15b" value="b"><label for="q15b">B) 前回の発見のサマリー注入で新セッション開始</label>
+      <input type="radio" name="q15" id="q15c" value="c"><label for="q15c">C) fork_sessionで分岐して比較</label>
+      <input type="radio" name="q15" id="q15d" value="d"><label for="q15d">D) /compactでコンテキスト圧縮</label>
+      <div class="explanation correct"><strong>正解：B</strong> — 古いツール結果での再開より、サマリー注入での新規開始が信頼性が高い。（D1 1.7）</div>
+    </div>
+
+  </div>
+
+  <button class="quiz-submit" onclick="scoreQuiz()">採点する</button>
+
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum"></div>
+    <div class="score-label">正解数</div>
+    <div class="score-msg" id="scoreMsg"></div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="checklist-section">
+    <h3>学習チェックリスト</h3>
+    <ul class="checklist" id="checklist">
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D1: stop_reasonによるループ制御と3つのアンチパターン</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D1: ハブ＆スポークの分離原則</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D1: プログラム的強制 vs プロンプトベースの判断基準</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D1: PostToolUse / ツールコールインターセプトフックの使い分け</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D1: 注意力希薄化とマルチパスの解決策</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D2: ツール記述がツール選択の主要メカニズム</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D2: 4つのエラーカテゴリとアクセス失敗 vs 有効な空結果</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D2: tool_choiceの3オプション（auto/any/forced）</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D3: CLAUDE.mdの3レベルとチームメンバー問題</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D3: パス固有ルール vs ディレクトリCLAUDE.md</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D3: -pフラグとCI/CD統合</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D4: Few-shot例が一貫性に最も効果的</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D4: tool_useの防げるもの / 防げないもの</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D4: 同期API vs Batch APIの判断基準</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D5: 進行的要約の罠とケースファクトブロック</li>
+      <li onclick="this.classList.toggle('checked'); updateProgress();">D5: 3つの有効なエスカレーショントリガー</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  Based on the <a href="https://x.com/hooeem/status/2033198345045336559" target="_blank">Claude Certified Architect exam guide</a> by @hooeem
+</div>
+
+<script>
+function showDomain(idx) {
+  document.querySelectorAll('.domain-section').forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleTask(el) {
+  if (event.target.closest('.task-body')) return;
+  el.classList.toggle('open');
+}
+
+function scoreQuiz() {
+  const questions = document.querySelectorAll('.quiz-q');
+  let correct = 0;
+  questions.forEach(q => {
+    const ans = q.dataset.correct;
+    const sel = q.querySelector('input[type="radio"]:checked');
+    const exp = q.querySelector('.explanation');
+    if (sel) {
+      exp.style.display = 'block';
+      exp.className = sel.value === ans ? 'explanation correct' : 'explanation wrong';
+      if (sel.value === ans) correct++;
+    }
+  });
+  const d = document.getElementById('scoreDisplay');
+  d.style.display = 'block';
+  document.getElementById('scoreNum').textContent = correct + ' / ' + questions.length;
+  const pct = Math.round((correct / questions.length) * 100);
+  document.getElementById('scoreMsg').textContent =
+    pct >= 80 ? '合格ライン到達。弱い分野を復習して仕上げましょう。' :
+    pct >= 60 ? 'あと少し。間違えた問題の解説を読み直してください。' :
+    '各ドメインをもう一度確認しましょう。';
+  d.scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const items = document.querySelectorAll('.checklist li');
+  const checked = document.querySelectorAll('.checklist li.checked');
+  const pct = Math.round((checked.length / items.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = checked.length + ' / ' + items.length;
+  localStorage.setItem('claude-architect-progress', JSON.stringify(Array.from(items).map(li => li.classList.contains('checked'))));
+}
+
+(function loadProgress() {
+  const saved = localStorage.getItem('claude-architect-progress');
+  if (saved) {
+    const state = JSON.parse(saved);
+    document.querySelectorAll('.checklist li').forEach((li, i) => { if (state[i]) li.classList.add('checked'); });
+    updateProgress();
+  }
+})();
+</script>
+
+</body>
+</html>
